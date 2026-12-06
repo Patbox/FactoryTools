@@ -24,8 +24,8 @@ public class BlockMixin {
             if (level.isClientSide()) {
                 return;
             }
-            var group = state.getSoundType();
-            level.playSound(null, pos, group.getBreakSound(), SoundSource.BLOCKS, (group.getVolume() + 1.0f) / 2.0f, group.getPitch() * 0.8f);
+            var group = state.getSounds(level);
+            group.breakSound().ifPresent(x -> level.playSound(null, pos, x, SoundSource.BLOCKS, (group.volume() + 1.0f) / 2.0f, group.pitch() * 0.8f));
             var particle = customBreakingParticleBlock.getBreakingParticle(state);
             if (!state.isAir() && state.shouldSpawnTerrainParticles()) {
                 var shape = state.getShape(level, pos);

@@ -93,7 +93,7 @@ public class KeyframeAnimation {
             float f = runningSeconds - keyframe.timestamp();
             float g;
             if (j != i) {
-                g = Mth.clamp(f / (keyframe2.timestamp() - keyframe.timestamp()), 0.0F, 1.0F);
+                g = Math.clamp(f / (keyframe2.timestamp() - keyframe.timestamp()), 0.0F, 1.0F);
             } else {
                 g = 0.0F;
             }

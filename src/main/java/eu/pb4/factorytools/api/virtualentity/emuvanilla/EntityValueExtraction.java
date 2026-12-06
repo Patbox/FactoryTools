@@ -26,7 +26,7 @@ public class EntityValueExtraction {
         if (var4 instanceof LivingEntity livingEntity) {
             float bodyYaw = livingEntity.yBodyRot;
             float maxDiff = 85.0F;
-            float clampedDegrees = Mth.clamp(Mth.wrapDegrees(degrees - bodyYaw), -maxDiff, maxDiff);
+            float clampedDegrees = Math.clamp(Mth.wrapDegrees(degrees - bodyYaw), -maxDiff, maxDiff);
             bodyYaw = degrees - clampedDegrees;
             if (Math.abs(clampedDegrees) > 50.0F) {
                 bodyYaw += clampedDegrees * 0.2F;

@@ -23,7 +23,7 @@ public class AnimationUtils {
         modelPart3.yRot = bl ? -0.8F : 0.8F;
         modelPart3.xRot = -0.97079635F;
         modelPart4.xRot = modelPart3.xRot;
-        float h = Mth.clamp(g, 0.0F, f);
+        float h = Math.clamp(g, 0.0F, f);
         float i = h / f;
         modelPart4.yRot = Mth.lerp(i, 0.4F, 0.85F) * (float) (bl ? 1 : -1);
         modelPart4.xRot = Mth.lerp(i, modelPart4.xRot, (-(float) Math.PI / 2F));
